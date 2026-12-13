@@ -2340,6 +2340,42 @@ nav{color:#0f2a18}
   .wa-float,.chat-bubble{transition:none}
   .wa-float:hover,.chat-bubble:hover{transform:none}
 }
+/* ===== PC / desktop view: text left, product show right, wider shop =====
+   On a PC browser the headline used to run under the centre product
+   ("PREMIUM GADG…" cut off) and the shop column stayed narrow with big
+   empty margins. Desktop now: headline + info on the left, the rabbit
+   product show shifted right (measure() moves centreX), and the shop
+   uses the full PC width. Mobile layout is untouched. */
+@media(min-width:1024px){
+  nav{padding:14px clamp(32px,3.5vw,56px)}
+  .headline{left:clamp(40px,4.5vw,72px);top:15svh;max-width:min(46vw,660px)}
+  .headline h1{font-size:calc(clamp(44px,4.4vw,68px) * var(--head-scale));line-height:1.05}
+  .stage::before{left:63%}
+  #heroFallback{left:63%}
+  .bottom{padding:0 clamp(40px,4.5vw,72px);bottom:32px}
+  .bottom .progress{display:none}
+  .corner{
+    margin-left:0;margin-right:0;text-align:left;max-width:384px;
+    background:rgba(10,45,18,.54);border:1px solid rgba(255,255,255,.28);
+    border-radius:16px;padding:13px 18px 11px;
+    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  }
+  .corner p{margin:0}
+  .home-inner{max-width:1320px;padding:0 clamp(28px,3.5vw,48px)}
+  .home section{padding-top:44px}
+  .shop-grid{gap:18px}
+  #homeHotGrid,#homeFeatured{grid-template-columns:repeat(4,minmax(0,1fr))}
+  #homeHotGrid .shop-card .prod,#homeFeatured .shop-card .prod{height:196px}
+  .grid-inner{max-width:1320px}
+  .admin-inner{max-width:1400px}
+}
+@media(min-width:1280px){
+  #homeGrid{grid-template-columns:repeat(5,minmax(0,1fr))}
+  #homeGrid .shop-card .prod{height:166px}
+  .grid-inner{grid-template-columns:repeat(5,minmax(0,1fr))}
+}
+.cloud-note{font-family:var(--bn);font-size:13.5px;line-height:1.8;color:var(--muted)}
+.cloud-note code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;background:#f1f5f9;border:1px solid var(--line);border-radius:6px;padding:1px 5px;word-break:break-all}
 </style>
 </head>
 <body>
@@ -2594,7 +2630,7 @@ nav{color:#0f2a18}
         <button type="button" class="admin-menu-btn" id="adminMenuBtn" aria-label="Admin menu খুলুন">☰</button>
         <div>
           <h2>Admin Panel</h2>
-          <p class="demo-note">GitHub Pages সংস্করণ — Admin এই ব্রাউজারেই চলে, পরিবর্তন এই ডিভাইসেই থাকে</p>
+          <p class="demo-note">☁️ Firebase চালু আছে — মালিকের Google/email দিয়ে লগইন থাকলে প্রোডাক্ট ও অর্ডার ক্লাউডে সেভ হয়ে সব ডিভাইসে দেখা যাবে</p>
         </div>
         <span style="display:flex;gap:8px"><button type="button" class="admin-close" id="adminLockBtn" aria-label="Admin lock করুন">🔒 Lock</button><button type="button" class="admin-close" id="adminClose" aria-label="Admin বন্ধ করুন">✕ Close</button></span>
       </div>
@@ -2631,6 +2667,8 @@ nav{color:#0f2a18}
           <button type="button" class="sb-item" data-admin-target="settings"><span class="sb-ico">🏪</span>Shop Info · দোকানের তথ্য</button>
           <button type="button" class="sb-item" data-admin-target="settings" data-admin-scroll="whatsappSection"><span class="sb-ico">📱</span>WhatsApp · হোয়াটসঅ্যাপ</button>
           <button type="button" class="sb-item" data-admin-target="settings" data-admin-scroll="deliverySection"><span class="sb-ico">💵</span>Delivery Charges · ডেলিভারি চার্জ</button>
+          <button type="button" class="sb-item" data-admin-target="settings" data-admin-scroll="firebaseSection"><span class="sb-ico">☁️</span>Firebase · ক্লাউড ডেটাবেজ</button>
+          <button type="button" class="sb-item" data-admin-target="settings" data-admin-scroll="imageHostSection"><span class="sb-ico">🖼️</span>Image Hosting · ছবির হোস্টিং</button>
         </aside>
         <div class="admin-main">
       <nav class="admin-tabs" aria-label="Admin sections">
@@ -2670,7 +2708,7 @@ nav{color:#0f2a18}
 
       <div class="tab-panel" data-panel="products">
       <h3>Products · প্রোডাক্ট</h3>
-      <p class="section-note">নাম বা দাম বদলালে সাথে সাথে ডিসপ্লেতে দেখা যাবে।</p>
+      <p class="section-note">নাম, দাম, stock বদলালে সাথে সাথে ডিসপ্লেতে দেখা যাবে — মালিকের email (shetaramoni@gmail.com) দিয়ে লগইন থাকলে বদলটা <b>Firebase/Firestore-এও সেভ</b> হয়ে সব ডিভাইসে যাবে। নতুন প্রোডাক্টের ছবি Cloudinary/ImgBB-তে upload হয়ে তার লিংক সেভ হয় (Settings → Image Hosting-এ একবার সেটআপ করুন)।</p>
       <input class="admin-search" id="adminProductSearch" type="search" placeholder="🔍 প্রোডাক্ট খুঁজুন — নাম / ক্যাটাগরি লিখুন…" aria-label="প্রোডাক্ট খুঁজুন">
       <div id="adminList"></div>
 
@@ -2752,7 +2790,7 @@ nav{color:#0f2a18}
           <select id="addImagePick"></select>
         </div>
         <div class="wide">
-          <label for="addImageUrl">অথবা Image URL দিন</label>
+          <label for="addImageUrl">অথবা Image URL দিন (Cloudinary / ImgBB লিংক)</label>
           <input id="addImageUrl" type="url" placeholder="https://…">
         </div>
         <div class="wide">
@@ -2891,7 +2929,8 @@ nav{color:#0f2a18}
 
       <div class="tab-panel" data-panel="orders">
       <h3>Orders · অর্ডার</h3>
-      <p class="section-note">GitHub Pages-এ কাস্টমারের ওয়েবসাইট অর্ডার তার নিজের ব্রাউজারেই থাকে — WhatsApp-এ পাঠানো অর্ডার এখানে যোগ করে এক ক্লিকে Courier-এ পাঠানো যাবে।</p>
+      <p class="section-note">লগইন করা কাস্টমারের অর্ডার <b>Firebase/Firestore-এ সেভ</b> হয় — মালিকের email দিয়ে লগইন থাকলে সব ডিভাইসের অর্ডার এখানেই আসবে (নিচের “☁️ ক্লাউড থেকে অর্ডার আনুন” বাটন)। Guest অর্ডার WhatsApp-এ আসে।</p>
+      <p style="margin:0 0 12px"><button type="button" class="btn-courier" id="cloudOrdersBtn">☁️ ক্লাউড থেকে অর্ডার আনুন (সব ডিভাইস)</button> <span class="section-note" id="cloudOrdersMsg" aria-live="polite" style="margin:0"></span></p>
       <input class="admin-search" id="adminOrderSearch" type="search" placeholder="🔍 অর্ডার খুঁজুন — নম্বর / নাম / মোবাইল / প্রোডাক্ট…" aria-label="অর্ডার খুঁজুন">
       <div id="ordersList"></div>
       </div>
@@ -3698,7 +3737,8 @@ nav{color:#0f2a18}
   var vw = 0, vh = 0, spacing = 220, itemW = 320, prodH = 380, baselineY = 560, centerX = 0;
   function measure(){
     vw = window.innerWidth; vh = window.innerHeight;
-    centerX = vw / 2;
+    /* PC: show sits right of centre, headline/info own the left half */
+    centerX = vw >= 1024 ? Math.min(vw * 0.63, vw / 2 + 300) : vw / 2;
     if (vw <= 760){
       spacing = Math.max(185, vw * 0.52);
       itemW = vw * 0.68;
@@ -5977,6 +6017,7 @@ nav{color:#0f2a18}
       nameIn.addEventListener('input', function(){
         p.name = nameIn.value;
         refreshDisplay();
+        cloudSaveProductSoon(p);
       });
       var nameField = field('Name', 'f-name', nameIn);
       if (p.demo){
@@ -5990,7 +6031,7 @@ nav{color:#0f2a18}
       var catIn = document.createElement('input');
       catIn.type = 'text'; catIn.value = p.category || '';
       catIn.setAttribute('aria-label', 'Category');
-      catIn.addEventListener('input', function(){ p.category = catIn.value; });
+      catIn.addEventListener('input', function(){ p.category = catIn.value; cloudSaveProductSoon(p); });
       row.appendChild(field('Category', 'f-cat', catIn));
 
       var priceIn = document.createElement('input');
@@ -6000,6 +6041,7 @@ nav{color:#0f2a18}
         p.price = priceIn.value;
         p.tag = '';
         refreshDisplay();
+        cloudSaveProductSoon(p);
       });
       row.appendChild(field('Price', 'f-price', priceIn));
 
@@ -6008,7 +6050,7 @@ nav{color:#0f2a18}
       stockIn.value = (p.stock === '' || p.stock == null) ? '' : p.stock;
       stockIn.placeholder = '—';
       stockIn.setAttribute('aria-label', 'Stock');
-      stockIn.addEventListener('input', function(){ p.stock = stockIn.value; });
+      stockIn.addEventListener('input', function(){ p.stock = stockIn.value; cloudSaveProductSoon(p); });
       row.appendChild(field('Stock', 'f-stock', stockIn));
 
       var del = document.createElement('button');
@@ -6017,7 +6059,9 @@ nav{color:#0f2a18}
       del.setAttribute('aria-label', p.name + ' ডিলিট করুন');
       del.addEventListener('click', function(){
         if (PRODUCTS.length <= 1) return;
+        var removed = PRODUCTS[i];
         PRODUCTS.splice(i, 1);
+        cloudDeleteProduct(removed);
         N = PRODUCTS.length;
         pos = Math.round(pos / spacing) * spacing;
         refreshDisplay();
@@ -6046,12 +6090,12 @@ nav{color:#0f2a18}
       var descIn = document.createElement('textarea');
       descIn.value = p.desc || '';
       descIn.setAttribute('aria-label', p.name + ' description');
-      descIn.addEventListener('input', function(){ p.desc = descIn.value; });
+      descIn.addEventListener('input', function(){ p.desc = descIn.value; cloudSaveProductSoon(p); });
       grid.appendChild(edField('Description — বিস্তারিত বিবরণ', descIn, true));
       var specsIn = document.createElement('textarea');
       specsIn.value = p.specsText || '';
       specsIn.setAttribute('aria-label', p.name + ' specification');
-      specsIn.addEventListener('input', function(){ p.specsText = specsIn.value; });
+      specsIn.addEventListener('input', function(){ p.specsText = specsIn.value; cloudSaveProductSoon(p); });
       grid.appendChild(edField('Specification — প্রতি লাইনে Key: Value', specsIn, true));
       var ratingIn = document.createElement('input');
       ratingIn.type = 'number'; ratingIn.min = '1'; ratingIn.max = '5'; ratingIn.step = '0.1';
@@ -6059,13 +6103,13 @@ nav{color:#0f2a18}
       ratingIn.setAttribute('aria-label', p.name + ' rating');
       ratingIn.addEventListener('input', function(){
         var v = parseFloat(ratingIn.value);
-        if (v >= 1 && v <= 5) p.rating = v;
+        if (v >= 1 && v <= 5){ p.rating = v; cloudSaveProductSoon(p); }
       });
       grid.appendChild(edField('Rating (1–5)', ratingIn, false));
       var skuIn = document.createElement('input');
       skuIn.type = 'text'; skuIn.value = p.sku || '';
       skuIn.setAttribute('aria-label', p.name + ' SKU');
-      skuIn.addEventListener('input', function(){ p.sku = skuIn.value; });
+      skuIn.addEventListener('input', function(){ p.sku = skuIn.value; cloudSaveProductSoon(p); });
       grid.appendChild(edField('SKU', skuIn, false));
       var angleList = (p.photos && p.photos.length) ? p.photos.slice()
         : (p.gallery && p.gallery.length) ? p.gallery.slice()
@@ -6094,6 +6138,7 @@ nav{color:#0f2a18}
             prev.src = reader.result;
             prev.style.display = '';
             refreshDisplay();
+            cloudSaveProductNow(p, true).then(function(){ renderAdmin(); });
           };
           reader.readAsDataURL(file);
         });
@@ -6438,7 +6483,14 @@ nav{color:#0f2a18}
     refreshDisplay();
     renderAdmin();
     fillImagePick();
-    document.getElementById('addMsg').textContent = '✓ ' + name + ' যোগ হয়েছে — Close করে ডিসপ্লেতে দেখুন।';
+    var addMsgEl = document.getElementById('addMsg');
+    addMsgEl.textContent = '✓ ' + name + ' যোগ হয়েছে — ছবি upload ও Firebase-এ সেভ হচ্ছে…';
+    cloudSaveProductNow(newProduct, true).then(function(saved){
+      addMsgEl.textContent = saved
+        ? '☁️ ' + name + ' Firebase-এ সেভ হয়েছে — সব ডিভাইসে দেখা যাবে। Close করে ডিসপ্লেতে দেখুন।'
+        : '✓ ' + name + ' এই ডিভাইসে যোগ হয়েছে — ক্লাউডে সেভের জন্য মালিকের email দিয়ে login করুন (উপরে বার্তা দেখুন)।';
+      renderAdmin();
+    });
     document.getElementById('addName').value = '';
     document.getElementById('addPrice').value = '';
     document.getElementById('addStock').value = '';
@@ -7714,6 +7766,7 @@ nav{color:#0f2a18}
           order.tracking = courier.prefix + '-' + Math.floor(100000 + Math.random() * 900000);
           order.status = 'Courier Booked';
           order.step = 1;
+          cloudUpdateOrder(order);
           renderOrders();
         });
         actions.appendChild(select);
@@ -7740,6 +7793,7 @@ nav{color:#0f2a18}
             order.step = Math.min(3, order.step + 1);
             if (order.step === 3) order.status = 'Delivered';
             else if (order.step === 2) order.status = 'In Transit';
+            cloudUpdateOrder(order);
             renderOrders();
           });
           actions.appendChild(advance);
@@ -9226,13 +9280,7 @@ nav{color:#0f2a18}
     PRODUCTS.push(prod);
     N = PRODUCTS.length;
     refreshDisplay(); renderAdmin(); fillImagePick();
-    if (typeof AUTH !== 'undefined' && AUTH.fb && AUTH.fb.db && AUTH.current){
-      AUTH.fb.db.collection('products').add({
-        name:prod.name, bn:prod.bn, price:priceNum, category:prod.category,
-        stock:prod.stock, desc:prod.desc, specsText:prod.specsText, tags:prod.tags,
-        createdAt:new Date().toISOString()
-      }).catch(function(){});
-    }
+    cloudSaveProductNow(prod, true);
     var idx = PRODUCTS.length - 1;
     advToast('✅ <b>' + esc(prod.name) + '</b> Publish হয়েছে — দাম ' + esc(prod.price) +
       ', stock ' + esc(String(prod.stock)) + '। ' +
@@ -9557,6 +9605,7 @@ nav{color:#0f2a18}
       if (!p) return;
       p.src = cleanedUrl; delete p.photos; delete p.gallery;
       refreshDisplay(); renderAdmin();
+      cloudSaveProductNow(p, true);
       document.getElementById('aiPhotoMsg').textContent = '✓ পরিষ্কার ছবি ' + p.name + '-এ বসানো হয়েছে।';
     });
     /* 7) offer message */
@@ -9646,6 +9695,7 @@ nav{color:#0f2a18}
     function finish(changes, how){
       var done = applyProductEdit(p, changes);
       refreshDisplay(); renderAdmin(); fillImagePick();
+      if (done.length) cloudSaveProductNow(p, true);
       var text = done.length
         ? '✅ ' + p.name + ' Edit হয়েছে (' + how + '): ' + done.join(', ')
         : '⚠️ ' + p.name + '-এ কোনো বদল বোঝা যায়নি — আরেকটু স্পষ্ট করে বলুন।';
@@ -11674,9 +11724,14 @@ nav{color:#0f2a18}
         if(window.__loadBlockedIps) window.__loadBlockedIps();
         /* AI key/setup saved in Firestore loads on every device automatically */
         if(window.__loadAiConfigFromFirestore) window.__loadAiConfigFromFirestore();
+        loadImageHostConfig();
         try{ AUTH.fb.auth.languageCode='bn'; }catch(e){}
         AUTH.fb.auth.onAuthStateChanged(function(fu){
           if(!fu) return;
+          if((fu.email||'').toLowerCase()===CLOUD_ADMIN_EMAIL){
+            loadImageHostConfig();
+            loadCloudOrders(false);
+          }
           var isGoogle = fu.providerData && fu.providerData.some(function(pd){return pd.providerId==='google.com';});
           if(AUTH.current && (fu.email||'').toLowerCase()===AUTH.current.email){
             AUTH.current.emailVerified=!!fu.emailVerified;
@@ -11703,29 +11758,52 @@ nav{color:#0f2a18}
             updateAuthBtn(); updateVerifyBanner();
           }
         });
-        /* products collection-এ প্রোডাক্ট থাকলে সেখান থেকে নেওয়া (public read) */
+        /* Cloud products MERGE into the built-in catalog: a cloud row
+           updates the same-name product, a new one is added, a deleted
+           tombstone removes it. The built-in catalog is never replaced,
+           so one saved product cannot wipe the whole shop. Old rows
+           from the previous Biomart catalog (other categories, no
+           image, not saved by this site) stay ignored. */
         AUTH.fb.db.collection('products').get().then(function(snap){
-          var rows=[];
+          var added=0, updated=0, removed=0;
           snap.forEach(function(doc){
             var d=doc.data();
-            /* only the current Gadget / Robotic / Kitchen catalog may
-               override the built-in one — old Biomart rows are ignored */
-            if(d && d.name && (d.price!=null) &&
-               ['Gadget','Robotic','Kitchen'].indexOf(d.category) !== -1) rows.push(d);
+            if(!d || !d.name) return;
+            var byName=PRODUCTS.filter(function(x){
+              return x.cloudId===doc.id ||
+                String(x.name).toLowerCase()===String(d.name).toLowerCase();
+            })[0];
+            if(d.deleted){
+              if(byName){ PRODUCTS.splice(PRODUCTS.indexOf(byName),1); removed++; }
+              return;
+            }
+            if(d.price==null) return;
+            var savedHere=doc.id.indexOf('p-')===0;
+            if(!byName && !savedHere && !(d.src||d.image)) return;
+            if(!byName && !savedHere &&
+               ['Gadget','Robotic','Kitchen'].indexOf(d.category)===-1) return;
+            var prod={cloudId:doc.id,src:d.src||d.image||'',
+              photos:(d.photos&&d.photos.length?d.photos.slice():undefined),
+              name:d.name,bn:d.bn||d.name,
+              price:(typeof d.price==='number' ? '৳'+d.price.toLocaleString('en-US') : String(d.price)),
+              old:(typeof d.old==='number' && d.old>0 ? '৳'+d.old.toLocaleString('en-US') : (d.old||undefined)),
+              category:d.category||'Gadget',tags:d.tags||[],
+              stock:(d.stock!=null?d.stock:''),rating:d.rating||4.5,
+              reviewCount:d.reviewCount||0,desc:d.desc||'',specsText:d.specsText||'',
+              warranty:d.warranty||'',
+              note:d.note||'ক্যাশ অন ডেলিভারি, অগ্রিম টাকা লাগবে না',alt:d.name};
+            if(!prod.photos) delete prod.photos;
+            if(!prod.old) delete prod.old;
+            if(!prod.src){ delete prod.src; if(d.icon){ prod.icon=d.icon; prod.color=d.color||'#2563eb'; } }
+            if(byName){ Object.assign(byName,prod); updated++; }
+            else { PRODUCTS.push(prod); added++; }
           });
-          if(rows.length){
-            PRODUCTS.length=0;
-            rows.forEach(function(d){
-              PRODUCTS.push({src:d.src||d.image||'',name:d.name,bn:d.bn||'',
-                price:(typeof d.price==='number' ? '৳'+d.price.toLocaleString('en-US') : String(d.price)),
-                old:d.old||'',category:d.category,tags:d.tags||[],
-                stock:(d.stock!=null?d.stock:''),rating:d.rating||'',
-                reviewCount:d.reviewCount||0,desc:d.desc||'',specsText:d.specsText||'',
-                warranty:d.warranty||'',
-                note:d.note||'ক্যাশ অন ডেলিভারি',alt:d.name});
-            });
-            if(typeof renderHome==='function') renderHome();
-            logActivity('Firestore products থেকে '+rows.length+'টি প্রোডাক্ট লোড হয়েছে');
+          if(added||updated||removed){
+            N=PRODUCTS.length;
+            refreshDisplay();
+            if(typeof renderAdmin==='function') renderAdmin();
+            if(typeof fillImagePick==='function') fillImagePick();
+            logActivity('☁️ Firestore প্রোডাক্ট: '+added+'টি নতুন, '+updated+'টি আপডেট, '+removed+'টি মোছা');
           }
         }).catch(function(){});
         logActivity('Firebase চালু হয়েছে: '+config.projectId);
@@ -11782,6 +11860,271 @@ nav{color:#0f2a18}
   var _advWireSuccess=advWireSuccess;
   advWireSuccess=function(order){ _advWireSuccess(order); logVisit('order'); firebaseSyncOrder(order,'order'); firebaseSyncUser(); };
 
+  /* ---------- cloud save: products + orders (Firestore) ----------
+     Solution for a real shop on static hosting (GitHub Pages):
+     1) Products & orders live in Firebase Firestore — the admin adds /
+        edits / deletes a product or a customer orders, and it is saved
+        in the cloud, so every device sees the same shop.
+     2) Product photos are NOT kept in the code: an uploaded photo is
+        sent to Cloudinary (unsigned upload) or ImgBB and only its
+        https link is saved in Firestore (Settings → Image Hosting).
+        Firebase Storage needs a paid plan, so it is not used.
+     Writes need the owner signed in (Firestore Rules: products write =
+     admin only); without that login changes stay on this device and
+     the admin is told so, in Bengali, instead of failing silently. */
+  var CLOUD_ADMIN_EMAIL = 'shetaramoni@gmail.com';
+  var IMAGE_HOST = {provider:'auto', cloudName:'', uploadPreset:'', imgbbKey:'', loaded:false};
+  function cloudUserEmail(){
+    return (AUTH && AUTH.fb && AUTH.fb.auth && AUTH.fb.auth.currentUser &&
+      AUTH.fb.auth.currentUser.email || '').toLowerCase();
+  }
+  function isCloudAdmin(){ return cloudUserEmail() === CLOUD_ADMIN_EMAIL; }
+  function cloudSlug(name){
+    var s = String(name || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    if (!s){
+      var h = 0, str = String(name || 'product');
+      for (var i = 0; i < str.length; i++) h = ((h * 31) + str.charCodeAt(i)) >>> 0;
+      s = 'item-' + h.toString(36);
+    }
+    return s.slice(0, 80);
+  }
+  function priceNumber(p){
+    var n = parseInt(String((p && p.price) || '').replace(/[^0-9]/g, ''), 10);
+    return isNaN(n) ? 0 : n;
+  }
+  function isDataUrl(s){ return typeof s === 'string' && s.indexOf('data:image') === 0; }
+  function isCloudImageUrl(s){ return typeof s === 'string' && /^https?:\/\//i.test(s); }
+  function imageHostReady(){
+    if (IMAGE_HOST.provider === 'cloudinary') return !!(IMAGE_HOST.cloudName && IMAGE_HOST.uploadPreset);
+    if (IMAGE_HOST.provider === 'imgbb') return !!IMAGE_HOST.imgbbKey;
+    return !!((IMAGE_HOST.cloudName && IMAGE_HOST.uploadPreset) || IMAGE_HOST.imgbbKey);
+  }
+  function uploadImageToHost(dataUrl){
+    var useCloudinary = IMAGE_HOST.provider === 'cloudinary' ||
+      (IMAGE_HOST.provider === 'auto' && IMAGE_HOST.cloudName && IMAGE_HOST.uploadPreset);
+    if (useCloudinary){
+      var fd = new FormData();
+      fd.append('file', dataUrl);
+      fd.append('upload_preset', IMAGE_HOST.uploadPreset);
+      fd.append('folder', 'amader-bazar');
+      return fetch('https://api.cloudinary.com/v1_1/' +
+          encodeURIComponent(IMAGE_HOST.cloudName) + '/image/upload',
+          {method:'POST', body:fd})
+        .then(function(r){ return r.json().then(function(j){ return {ok:r.ok, j:j}; }); })
+        .then(function(res){
+          if (!res.ok || !res.j.secure_url)
+            throw new Error((res.j.error && res.j.error.message) || 'Cloudinary upload হয়নি');
+          return res.j.secure_url;
+        });
+    }
+    if (IMAGE_HOST.imgbbKey){
+      var fd2 = new FormData();
+      fd2.append('image', String(dataUrl).split(',')[1] || '');
+      return fetch('https://api.imgbb.com/1/upload?key=' +
+          encodeURIComponent(IMAGE_HOST.imgbbKey), {method:'POST', body:fd2})
+        .then(function(r){ return r.json().then(function(j){ return {ok:r.ok, j:j}; }); })
+        .then(function(res){
+          var url = res.j && res.j.data && (res.j.data.url || res.j.data.display_url);
+          if (!res.ok || !url)
+            throw new Error((res.j.error && res.j.error.message) || 'ImgBB upload হয়নি');
+          return url;
+        });
+    }
+    return Promise.reject(new Error('Image hosting সেট করা নেই'));
+  }
+  /* Replace every uploaded (data-URL) photo on the product with a hosted
+     https link. Resolves true when no data-URL photo is left. */
+  function cloudifyProductImages(p){
+    var urls = [];
+    if (isDataUrl(p.src)) urls.push(p.src);
+    (p.photos || []).forEach(function(u){ if (isDataUrl(u) && urls.indexOf(u) === -1) urls.push(u); });
+    if (!urls.length) return Promise.resolve(true);
+    if (!imageHostReady()){
+      advToast('🖼️ ছবি ক্লাউডে যায়নি: আগে Admin → Settings → <b>Image Hosting</b>-এ Cloudinary বা ImgBB সেটআপ করুন। ছবি আপাতত এই ডিভাইসেই দেখা যাবে।');
+      return Promise.resolve(false);
+    }
+    var chain = Promise.resolve(), failed = 0;
+    urls.forEach(function(u){
+      chain = chain.then(function(){
+        return uploadImageToHost(u).then(function(link){
+          if (p.src === u) p.src = link;
+          if (p.photos) p.photos = p.photos.map(function(x){ return x === u ? link : x; });
+        }).catch(function(err){
+          failed++;
+          advToast('⚠️ ছবি upload হয়নি (' + esc(err && err.message ? err.message : 'error') +
+            ') — Cloudinary cloud name / unsigned preset ঠিক আছে কিনা দেখুন।');
+        });
+      });
+    });
+    return chain.then(function(){
+      if (!failed) advToast('🖼️ ছবি Cloudinary/ImgBB-তে upload হয়ে লিংক সেভ হয়েছে।');
+      refreshDisplay();
+      return failed === 0;
+    });
+  }
+  function productDocData(p){
+    var photos = (p.photos || []).filter(function(u){ return isCloudImageUrl(u) || /^assets\//.test(u || ''); });
+    var src = (isCloudImageUrl(p.src) || /^assets\//.test(p.src || '')) ? p.src : (photos[0] || '');
+    return {
+      name:p.name, bn:p.bn || p.name, price:priceNumber(p),
+      old:p.old ? (parseInt(String(p.old).replace(/[^0-9]/g, ''), 10) || '') : '',
+      category:p.category || 'Gadget', tags:p.tags || [],
+      stock:(p.stock === '' || p.stock == null) ? '' : (parseInt(p.stock, 10) || 0),
+      rating:p.rating || 4.5, reviewCount:p.reviewCount || 0,
+      desc:p.desc || '', specsText:p.specsText || '', warranty:p.warranty || '',
+      note:p.note || 'ক্যাশ অন ডেলিভারি, অগ্রিম টাকা লাগবে না',
+      src:src, image:src, photos:photos, icon:p.icon || '', color:p.color || '', deleted:false,
+      updatedAt:new Date().toISOString()
+    };
+  }
+  function cloudSaveProductNow(p, showToast){
+    if (!p || !p.name) return Promise.resolve(false);
+    return cloudifyProductImages(p).then(function(){
+      if (!AUTH || !AUTH.fb || !AUTH.fb.db){
+        if (showToast) advToast('☁️ Firebase connect হয়নি — প্রোডাক্ট আপাতত এই ডিভাইসেই আছে, ইন্টারনেটসহ আসল সাইটে আবার সেভ করুন।');
+        return false;
+      }
+      if (!isCloudAdmin()){
+        if (showToast) advToast('🔐 ক্লাউডে সেভ হয়নি: মালিকের email (<b>' + CLOUD_ADMIN_EMAIL +
+          '</b>) দিয়ে Google/email login থাকতে হবে। প্রোডাক্ট আপাতত এই ডিভাইসেই দেখা যাবে।');
+        return false;
+      }
+      if (!p.cloudId) p.cloudId = 'p-' + cloudSlug(p.name);
+      return AUTH.fb.db.collection('products').doc(p.cloudId)
+        .set(productDocData(p), {merge:true})
+        .then(function(){
+          if (showToast) advToast('☁️ <b>' + esc(p.name) + '</b> Firebase-এ সেভ হয়েছে — এখন সব ডিভাইসে দেখা যাবে।');
+          logActivity('☁️ প্রোডাক্ট ক্লাউডে সেভ: ' + p.name);
+          return true;
+        })
+        .catch(function(err){
+          if (showToast) advToast('⚠️ ক্লাউডে সেভ হয়নি (' + esc((err && err.code) || 'error') +
+            ') — মালিকের email দিয়ে login ও Firestore Rules দেখুন।');
+          return false;
+        });
+    });
+  }
+  function cloudSaveProductSoon(p){
+    if (!p) return;
+    clearTimeout(p._cloudTimer);
+    p._cloudTimer = setTimeout(function(){ cloudSaveProductNow(p, false); }, 900);
+  }
+  function cloudDeleteProduct(p){
+    if (!p || !AUTH || !AUTH.fb || !AUTH.fb.db || !isCloudAdmin()){
+      if (p) advToast('🔐 ডিলিট ক্লাউডে যায়নি: মালিকের email দিয়ে login থাকলে সব ডিভাইস থেকে মুছবে।');
+      return;
+    }
+    var ref = AUTH.fb.db.collection('products').doc(p.cloudId || ('p-' + cloudSlug(p.name)));
+    /* built-in products need a tombstone, otherwise they return on reload */
+    var job = p.cloudId ? ref.delete()
+      : ref.set({name:p.name, deleted:true, price:0, updatedAt:new Date().toISOString()}, {merge:true});
+    job.then(function(){
+      advToast('☁️ <b>' + esc(p.name) + '</b> ক্লাউড থেকেও মুছে গেছে — কোনো ডিভাইসেই আর আসবে না।');
+    }).catch(function(err){
+      advToast('⚠️ ক্লাউড থেকে মোছা যায়নি (' + esc((err && err.code) || 'error') + ')।');
+    });
+  }
+  function loadImageHostConfig(){
+    var status = document.getElementById('imageHostStatus');
+    if (!AUTH || !AUTH.fb || !AUTH.fb.db){
+      if (status) status.textContent = '⏳ Firebase connect হলে সেভ করা Image Hosting সেটিং আসবে।';
+      return;
+    }
+    if (!isCloudAdmin()){
+      if (status) status.textContent = '🔐 মালিকের email (' + CLOUD_ADMIN_EMAIL +
+        ') দিয়ে login করলে সেভ করা Cloudinary/ImgBB সেটিং এখানে আসবে — key শুধু মালিকই দেখতে পাবেন।';
+      return;
+    }
+    AUTH.fb.db.collection('settings').doc('imageHosting').get().then(function(doc){
+      if (doc.exists){
+        var d = doc.data() || {};
+        IMAGE_HOST.provider = d.provider || 'auto';
+        IMAGE_HOST.cloudName = d.cloudName || '';
+        IMAGE_HOST.uploadPreset = d.uploadPreset || '';
+        IMAGE_HOST.imgbbKey = d.imgbbKey || '';
+        IMAGE_HOST.loaded = true;
+        var set = function(id, v){ var el = document.getElementById(id); if (el && document.activeElement !== el) el.value = v || ''; };
+        set('ihProvider', IMAGE_HOST.provider);
+        set('ihCloudName', IMAGE_HOST.cloudName);
+        set('ihUploadPreset', IMAGE_HOST.uploadPreset);
+        set('ihImgbbKey', IMAGE_HOST.imgbbKey);
+        if (status) status.textContent = imageHostReady()
+          ? '✅ Image Hosting চালু আছে — নতুন প্রোডাক্টের ছবি নিজে থেকে upload হয়ে লিংক সেভ হবে।'
+          : 'ℹ️ সেটিং সেভ আছে, কিন্তু Cloudinary (cloud name + preset) অথবা ImgBB key বাকি আছে।';
+      } else if (status){
+        status.textContent = 'ℹ️ এখনো Image Hosting সেট করা নেই — নিচের গাইড দেখে Cloudinary (ফ্রি) সেটআপ করে Save করুন, একবারই।';
+      }
+    }).catch(function(err){
+      if (status) status.textContent = '⚠️ Image Hosting সেটিং আনা যায়নি (' +
+        ((err && err.code) || 'error') + ') — Firestore Rules-এ settings/imageHosting অংশটা যোগ করা আছে কিনা নিচে দেখুন।';
+    });
+  }
+  function loadCloudOrders(manual){
+    var msg = document.getElementById('cloudOrdersMsg');
+    function say(text){ if (msg) msg.textContent = text; }
+    if (!AUTH || !AUTH.fb || !AUTH.fb.db){
+      if (manual) say('⏳ Firebase এখনো connect হয়নি — ইন্টারনেটসহ আসল সাইটে আবার চেষ্টা করুন।');
+      return Promise.resolve(false);
+    }
+    if (!isCloudAdmin()){
+      if (manual) say('🔐 মালিকের email (' + CLOUD_ADMIN_EMAIL + ') দিয়ে login করলেই সব ডিভাইসের অর্ডার এখানে আসবে।');
+      return Promise.resolve(false);
+    }
+    if (manual) say('⏳ ক্লাউড থেকে অর্ডার আনা হচ্ছে…');
+    return AUTH.fb.db.collection('orders').limit(500).get().then(function(snap){
+      var rows = [];
+      snap.forEach(function(doc){
+        var d = doc.data() || {};
+        rows.push({
+          id:parseInt(String(doc.id).replace(/[^0-9]/g, ''), 10) || doc.id,
+          cloudId:doc.id, customer:d.customer || 'Customer', phone:d.phone || '',
+          district:d.district || '', address:d.address || '', email:d.email || '',
+          product:d.product || '', total:Number(d.total) || 0,
+          status:d.status || 'Pending', courier:d.courier || null,
+          tracking:d.tracking || '', step:d.step || (d.status === 'Delivered' ? 3 : 0),
+          kind:d.kind || 'order', createdAt:d.createdAt || '', ipInfo:d.ipInfo || null
+        });
+      });
+      rows.sort(function(a, b){ return String(b.createdAt).localeCompare(String(a.createdAt)); });
+      if (rows.length){
+        /* real cloud orders replace the demo rows */
+        for (var i = ORDERS.length - 1; i >= 0; i--){
+          if (String(ORDERS[i].customer || '').indexOf('Demo Customer') === 0) ORDERS.splice(i, 1);
+        }
+        rows.forEach(function(row){
+          var ex = ORDERS.filter(function(o){ return o.cloudId === row.cloudId; })[0];
+          if (ex) Object.assign(ex, row); else ORDERS.push(row);
+        });
+        ORDERS.sort(function(a, b){
+          return String(b.createdAt || '').localeCompare(String(a.createdAt || ''));
+        });
+      }
+      renderOrders();
+      if (typeof renderDashboard === 'function') renderDashboard();
+      say(rows.length
+        ? '✅ ক্লাউড থেকে ' + rows.length + 'টি অর্ডার এসেছে — সব ডিভাইসের অর্ডার এক জায়গায়।'
+        : 'ℹ️ ক্লাউডে এখনো কোনো অর্ডার নেই — লগইন করা কাস্টমার অর্ডার করলেই এখানে আসবে।');
+      logActivity('☁️ ক্লাউড অর্ডার লোড: ' + rows.length + 'টি');
+      return true;
+    }).catch(function(err){
+      say('⚠️ অর্ডার আনা যায়নি (' + ((err && err.code) || 'error') +
+        ') — মালিকের email দিয়ে login ও Firestore Rules দেখুন।');
+      return false;
+    });
+  }
+  function cloudUpdateOrder(order){
+    if (!order || !order.cloudId || !AUTH || !AUTH.fb || !AUTH.fb.db || !isCloudAdmin()) return;
+    AUTH.fb.db.collection('orders').doc(order.cloudId).set({
+      status:order.status, courier:order.courier || null,
+      tracking:order.tracking || '', step:order.step || 0,
+      updatedAt:new Date().toISOString()
+    }, {merge:true}).catch(function(){});
+  }
+  (function(){
+    var btn = document.getElementById('cloudOrdersBtn');
+    if (btn) btn.addEventListener('click', function(){ loadCloudOrders(true); });
+  })();
+
   /* Firebase config + Bengali guide in Admin Settings */
   (function(){
     var panel=document.querySelector('[data-panel="settings"]'); if(!panel) return;
@@ -11805,10 +12148,99 @@ nav{color:#0f2a18}
       '🤖 <b>AI key sync:</b> Admin → AI ফোল্ডারে key paste করে Save করলে তা <b>settings/aiConfig</b>-এ save হয়ে আপনার সব device-এ (admin login-এ) automatic চলে — এর জন্য Rules-এ একবার এই অংশ যোগ করতে হবে: <code>match /settings/aiConfig { allow read, write: if request.auth != null &amp;&amp; request.auth.token.email == \'shetaramoni@gmail.com\'; }</code> (AI ফোল্ডারেই copy করার বাটন আছে)।</p>'+
       '<p>🛒 <b>Guest checkout:</b> লগইন ছাড়া অর্ডার ডেটাবেসে সেভ হয় না (rules) — guest অর্ডার <b>WhatsApp confirm</b>-এ যায়, কাস্টমারকে বাংলায় সেটা জানানো হয়। '+
       'লগইন + email verify করা কাস্টমারের অর্ডার/pre-order <b>orders</b> collection-এ userId সহ সেভ হয়।</p>'+
-      '<p>👑 <b>Admin হিসেবে অর্ডার দেখা:</b> সাইটে <b>shetaramoni@gmail.com</b> দিয়ে লগইন করলে Firestore-এর সব অর্ডার পড়ার অনুমতি থাকে (Firebase Console থেকেও সব দেখা যায়)।</p>'+
+      '<p>👑 <b>Admin হিসেবে অর্ডার দেখা:</b> সাইটে <b>shetaramoni@gmail.com</b> দিয়ে লগইন করলেই সব ডিভাইসের অর্ডার Admin → Orders-এ নিজে থেকে আসবে (“☁️ ক্লাউড থেকে অর্ডার আনুন” বাটনেও আনা যায়)। Courier/status বদলালেও তা Firestore-এ সেভ হয়।</p>'+
+      '<p>🛍️ <b>প্রোডাক্ট সিঙ্ক:</b> মালিকের login থাকলে Admin-এ প্রোডাক্ট যোগ/Edit/Delete করলেই তা <b>products</b> collection-এ সেভ হয়ে সব ডিভাইসে দেখা যায় — সাইট খুললেই ক্লাউডের প্রোডাক্ট মূল ক্যাটালগের সাথে মিশে আসে।</p>'+
+      '<p>🖼️ <b>ছবি:</b> নতুন ছবি কোডে থাকে না — নিচের <b>Image Hosting</b> কার্ডে Cloudinary/ImgBB সেটআপ করলে ছবি সেখানে upload হয়ে শুধু লিংকটা Firestore-এ সেভ হয়।</p>'+
       '<p>৭. <b>Email verify ও password reset:</b> রেজিস্ট্রেশন করলেই কাস্টমারের email-এ <b>verify link</b> যাবে — link-এ click করলেই verify হবে, তার আগে (toggle ON থাকলে) অর্ডার করা যাবে না। “Password ভুলে গেছেন?” চাপলে email-এ <b>reset link</b> যাবে — link-এ click করে Firebase-এর পেজে নতুন password বসাতে হবে। Firebase numeric OTP code পাঠায় না, <b>link</b> পাঠায়। Google লগইনে email এমনিতেই verified থাকে। চাইলে Firebase Console → Authentication → Templates থেকে verify/reset email-এর লেখা বাংলায় বদলে নিতে পারবেন, আর Settings → Authorized domains-এ আপনার ওয়েবসাইটের domain যোগ করে রাখুন।</p>'+
-      '<p>⚠️ <b>জরুরি নোট:</b> ফোন OTP (SMS) ফ্রি নয় — তাই ইমেইল/Google লগইন ব্যবহার করুন। Review-এর ছবি Cloud Storage-এ রাখতে paid plan লাগে, তাই ছবি ছোট (compressed) করে এই ব্রাউজারেই রাখা হয়।</p></div>';
+      '<p>⚠️ <b>জরুরি নোট:</b> ফোন OTP (SMS) ফ্রি নয় — তাই ইমেইল/Google লগইন ব্যবহার করুন। Firebase Storage ফ্রি প্ল্যানে নেই, তাই প্রোডাক্টের ছবি Cloudinary/ImgBB-তে রাখা হয় (নিচের কার্ড)।</p></div>';
     panel.appendChild(card);
+    /* Image Hosting card: photos go to Cloudinary/ImgBB, only the link
+       is saved in Firestore with the product (no photo bytes in code). */
+    var ihCard=document.createElement('div'); ihCard.className='card'; ihCard.id='imageHostSection';
+    ihCard.innerHTML='<h4>🖼️ Image Hosting <span class="bn">— প্রোডাক্টের ছবি Cloudinary / ImgBB-তে</span></h4>'+
+      '<p class="section-note" id="imageHostStatus" aria-live="polite">⏳ Firebase connect হলে সেভ করা সেটিং আসবে।</p>'+
+      '<p class="cloud-note">ছবি সরাসরি কোডে রাখা হয় না। Admin থেকে ছবি upload করলেই তা <b>Cloudinary</b> (ফ্রি, সুপারিশ) অথবা <b>ImgBB</b>-তে upload হয়ে তার <b>https লিংক</b> Firebase/Firestore-এ প্রোডাক্টের সাথে সেভ হয় — তাই সব ডিভাইসে একই ছবি দেখা যায়। Firebase Storage ফ্রি (Spark) প্ল্যানে নেই বলে সেটা ব্যবহার করা হয়নি। সেটিং শুধু মালিকের email login-এ সেভ/দেখা যায়।</p>'+
+      '<form class="add-form" id="imageHostForm" style="border:0;padding:0;margin-top:12px">'+
+      '<div><label for="ihProvider">কোনটায় ছবি যাবে</label><select id="ihProvider" aria-label="Image hosting provider">'+
+      '<option value="auto">Auto — Cloudinary থাকলে সেটাই, না হলে ImgBB</option>'+
+      '<option value="cloudinary">শুধু Cloudinary</option><option value="imgbb">শুধু ImgBB</option></select></div>'+
+      '<div><label for="ihCloudName">Cloudinary Cloud Name</label><input id="ihCloudName" type="text" placeholder="যেমন: dxxxxxx" aria-label="Cloudinary cloud name"></div>'+
+      '<div><label for="ihUploadPreset">Cloudinary Upload Preset (Unsigned)</label><input id="ihUploadPreset" type="text" placeholder="যেমন: amader_bazar" aria-label="Cloudinary unsigned upload preset"></div>'+
+      '<div><label for="ihImgbbKey">ImgBB API Key (ঐচ্ছিক)</label><input id="ihImgbbKey" type="password" placeholder="ImgBB ব্যবহার করলে key বসান" aria-label="ImgBB API key"></div>'+
+      '<p class="add-msg" id="imageHostMsg" aria-live="polite"></p>'+
+      '<button type="submit" class="btn-add">☁️ Image Hosting সেটিং Firebase-এ Save করুন (সব ডিভাইস)</button></form>'+
+      '<div style="display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-top:14px">'+
+      '<input id="ihTestFile" type="file" accept="image/*" aria-label="Test upload ছবি বেছে নিন" style="flex:1 1 220px">'+
+      '<button type="button" class="btn-courier" id="ihTestBtn">🧪 Test Upload — ছবি পাঠিয়ে লিংক দেখুন</button></div>'+
+      '<p class="cloud-note" id="ihTestMsg" aria-live="polite" style="margin-top:8px"></p>'+
+      '<div style="font-family:var(--bn);line-height:1.9;margin-top:16px">'+
+      '<h4>📘 একবারের সেটআপ গাইড (বাংলা)</h4>'+
+      '<p><b>Cloudinary (ফ্রি):</b> ১) <b>cloudinary.com</b>-এ ফ্রি অ্যাকাউন্ট খুলুন। ২) Dashboard-এ আপনার <b>Cloud name</b> দেখা যাবে — সেটা উপরে বসান। '+
+      '৩) <b>Settings → Upload → Upload presets → Add upload preset</b> → Signing mode: <b>Unsigned</b> → preset-এর নাম দিন (যেমন <code>amader_bazar</code>) → Save। '+
+      '৪) সেই preset নামটা উপরে বসিয়ে <b>Save</b> চাপুন। ব্যাস — এরপর প্রোডাক্ট যোগ/Edit-এ ছবি দিলেই নিজে থেকে upload হয়ে লিংক সেভ হবে।</p>'+
+      '<p><b>ImgBB (বিকল্প):</b> <b>api.imgbb.com</b>-এ অ্যাকাউন্ট খুলে API key নিয়ে উপরে বসিয়ে Save করুন।</p>'+
+      '<p>🔐 <b>Firestore Rule (একবার):</b> Firebase Console → Firestore Database → Rules-এ আগের rules না মুছে এই অংশটা যোগ করে Publish করুন, না হলে সেটিং সেভ হবে না:<br>'+
+      '<code>match /settings/imageHosting { allow read, write: if request.auth != null &amp;&amp; request.auth.token.email == \'shetaramoni@gmail.com\'; }</code> '+
+      '<button type="button" class="btn-small" id="ihRuleCopy">📋 Rule copy করুন</button></p>'+
+      '<p>ℹ️ সাইটে আগে থেকে থাকা প্রোডাক্টের ছবি <code>assets/</code> ফোল্ডার থেকে আসে — সেগুলো বদলাতে চাইলে Admin → Products-এ ওই প্রোডাক্টের ছবি নতুন করে upload করলেই Cloudinary লিংক বসে যাবে। Image URL ঘরে সরাসরি Cloudinary/ImgBB লিংক বসালেও চলবে।</p></div>';
+    panel.appendChild(ihCard);
+    ihCard.querySelector('#imageHostForm').addEventListener('submit',function(e){
+      e.preventDefault();
+      IMAGE_HOST.provider=ihCard.querySelector('#ihProvider').value;
+      IMAGE_HOST.cloudName=ihCard.querySelector('#ihCloudName').value.trim();
+      IMAGE_HOST.uploadPreset=ihCard.querySelector('#ihUploadPreset').value.trim();
+      IMAGE_HOST.imgbbKey=ihCard.querySelector('#ihImgbbKey').value.trim();
+      var msg=ihCard.querySelector('#imageHostMsg');
+      if(!imageHostReady()){
+        msg.textContent='⚠️ Cloudinary-র cloud name + unsigned preset, অথবা ImgBB API key — যেকোনো একটা পুরোপুরি বসান।';
+        return;
+      }
+      if(!AUTH.fb || !AUTH.fb.db || !isCloudAdmin()){
+        msg.textContent='🔐 সেটিং এই ডিভাইসে চালু হয়েছে, কিন্তু Firebase-এ সেভের জন্য মালিকের email ('+CLOUD_ADMIN_EMAIL+') দিয়ে login করে আবার Save চাপুন।';
+        return;
+      }
+      msg.textContent='⏳ Firebase-এ Save হচ্ছে…';
+      AUTH.fb.db.collection('settings').doc('imageHosting').set({
+        provider:IMAGE_HOST.provider, cloudName:IMAGE_HOST.cloudName,
+        uploadPreset:IMAGE_HOST.uploadPreset, imgbbKey:IMAGE_HOST.imgbbKey,
+        updatedAt:new Date().toISOString()
+      },{merge:true}).then(function(){
+        IMAGE_HOST.loaded=true;
+        msg.textContent='✅ Save হয়ে গেছে — এখন যেকোনো ডিভাইসে মালিকের login-এ ছবি upload নিজে থেকে হবে। Test Upload দিয়ে যাচাই করে নিন।';
+        loadImageHostConfig();
+      }).catch(function(err){
+        msg.textContent='❌ Save হয়নি ('+((err&&err.code)||'error')+') — নিচের Firestore Rule অংশটা একবার Publish করে আবার Save চাপুন। আপনার বসানো তথ্য এই পেজে আছে, হারায়নি।';
+      });
+    });
+    ihCard.querySelector('#ihTestBtn').addEventListener('click',function(){
+      var file=ihCard.querySelector('#ihTestFile').files[0];
+      var out=ihCard.querySelector('#ihTestMsg');
+      IMAGE_HOST.provider=ihCard.querySelector('#ihProvider').value;
+      IMAGE_HOST.cloudName=ihCard.querySelector('#ihCloudName').value.trim();
+      IMAGE_HOST.uploadPreset=ihCard.querySelector('#ihUploadPreset').value.trim();
+      IMAGE_HOST.imgbbKey=ihCard.querySelector('#ihImgbbKey').value.trim();
+      if(!imageHostReady()){ out.textContent='⚠️ আগে উপরে Cloudinary অথবা ImgBB তথ্য বসান।'; return; }
+      if(!file){ out.textContent='⚠️ আগে একটা ছবি বেছে নিন, তারপর Test Upload চাপুন।'; return; }
+      out.textContent='⏳ ছবি upload হচ্ছে…';
+      var reader=new FileReader();
+      reader.onload=function(){
+        uploadImageToHost(reader.result).then(function(link){
+          out.innerHTML='✅ Upload সফল! ছবির লিংক: <a href="'+esc(link)+'" target="_blank" rel="noopener">'+esc(link)+'</a>';
+        }).catch(function(err){
+          out.textContent='❌ Upload হয়নি: '+(err&&err.message?err.message:'error')+' — cloud name ও Unsigned preset ঠিক আছে কিনা দেখুন।';
+        });
+      };
+      reader.readAsDataURL(file);
+    });
+    ihCard.querySelector('#ihRuleCopy').addEventListener('click',function(){
+      var rule="match /settings/imageHosting { allow read, write: if request.auth != null && request.auth.token.email == 'shetaramoni@gmail.com'; }";
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(rule).then(function(){
+          advToast('📋 Rule copy হয়েছে — Firebase Console → Firestore → Rules-এ বসিয়ে Publish করুন।');
+        }).catch(function(){ advToast('Rule: '+esc(rule)); });
+      } else advToast('Rule: '+esc(rule));
+    });
+    loadImageHostConfig();
     card.querySelector('#requireVerifiedToggle').addEventListener('change',function(){
       AUTH.requireVerified=!!this.checked;
       logActivity('Email verify বাধ্যতামূলক: '+(AUTH.requireVerified?'ON':'OFF'));
