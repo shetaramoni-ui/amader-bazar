@@ -2977,6 +2977,160 @@ html.glass-theme .hot-count{color:#991b1b}
   .detail .pd-back-btn{margin-left:auto}
 }
 
+/* ===== Runway shopping-bag first section =====
+   White runway floor under the floating showcase, a paper bag that
+   rises from the floor, and a buy panel synced to the centre product.
+   Existing stage/arrows/swipe/cart keep working untouched. */
+.hero.has-runway .bottom,.hero.has-runway .hint{display:none}
+.hero.has-runway .stage .slide-label{display:none}
+.rw-floor{
+  position:absolute;z-index:8;left:50%;bottom:-4%;width:min(1180px,150vw);height:34%;
+  transform:translateX(-50%);pointer-events:none;
+  clip-path:polygon(31% 0,69% 0,100% 100%,0 100%);
+  background:
+    linear-gradient(90deg,transparent 49.7%,color-mix(in srgb,var(--accent) 34%,transparent) 49.7%,color-mix(in srgb,var(--accent) 34%,transparent) 50.3%,transparent 50.3%),
+    linear-gradient(to bottom,rgba(255,255,255,.16),rgba(255,255,255,.62) 46%,rgba(255,255,255,.88));
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent);
+          mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9);
+}
+.rw-floor::before,.rw-floor::after{
+  content:"";position:absolute;top:4%;bottom:0;width:26px;
+  background-image:radial-gradient(circle,color-mix(in srgb,var(--accent) 72%,#fff) 0 4px,transparent 5px);
+  background-size:26px 54px;background-repeat:repeat-y;opacity:.85;
+}
+.rw-floor::before{left:29.5%;transform:skewX(24deg)}
+.rw-floor::after{right:29.5%;transform:skewX(-24deg)}
+/* side products turn edge-on, like pieces waiting on the rail */
+.show-mini-0,.show-mini-1{transform:rotateY(34deg)}
+.show-mini-2,.show-mini-3{transform:rotateY(-34deg)}
+.stage .show-main .pedestal{
+  background:radial-gradient(ellipse at center,rgba(12,40,24,.34),rgba(12,40,24,0) 68%);
+}
+.rw-panel{
+  position:absolute;z-index:48;left:clamp(18px,3.4vw,52px);
+  top:calc(15svh + 168px);width:min(356px,calc(100vw - 36px));
+  background:color-mix(in srgb,var(--surface) 88%,transparent);
+  -webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);
+  border:1px solid color-mix(in srgb,var(--surface) 70%,var(--line));
+  border-radius:var(--card-radius);color:var(--ink);
+  box-shadow:0 26px 54px rgba(12,40,24,.20),inset 0 1px 0 rgba(255,255,255,.85);
+  padding:16px 18px 15px;font-family:var(--bn);
+}
+.rw-kicker{font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.rw-name{font-size:19px;font-weight:800;line-height:1.3;margin-top:3px}
+.rw-bn{font-size:13.5px;color:var(--muted);font-weight:600;margin-top:1px}
+.rw-price-row{display:flex;align-items:baseline;gap:9px;margin-top:7px}
+.rw-price{font-size:24px;font-weight:800}
+.rw-old{color:var(--muted);font-size:14.5px}
+.rw-off{background:var(--chip-bg);border:1px solid var(--line);border-radius:99px;
+  padding:2px 9px;font-size:12px;font-weight:800}
+.rw-label{font-size:12.5px;font-weight:800;color:var(--muted);margin:12px 0 6px}
+.rw-variants{display:flex;gap:7px;flex-wrap:wrap}
+.rw-variant{
+  border:1.5px solid var(--line);background:var(--surface);color:var(--ink);
+  border-radius:var(--btn-radius);padding:8px 13px;font-family:var(--bn);
+  font-size:13.5px;font-weight:700;min-height:40px;transition:border-color .15s,background .15s,color .15s;
+}
+.rw-variant.on{background:var(--btn-bg);color:var(--btn-text);border-color:var(--btn-bg)}
+.rw-buy-row{display:flex;align-items:center;gap:10px;margin-top:13px}
+.rw-qty{display:inline-flex;align-items:center;gap:2px;border:1.5px solid var(--line);
+  border-radius:99px;padding:3px;background:var(--surface)}
+.rw-qty button{width:36px;height:36px;border-radius:50%;font-size:19px;font-weight:800;color:var(--ink)}
+.rw-qty output{min-width:26px;text-align:center;font-weight:800;font-size:15px}
+.rw-add{
+  flex:1;min-height:48px;border-radius:var(--btn-radius);background:var(--btn-bg);color:var(--btn-text);
+  font-family:var(--bn);font-size:15.5px;font-weight:800;padding:10px 14px;
+  box-shadow:0 14px 28px rgba(12,40,24,.24);transition:transform .15s,opacity .15s;
+}
+.rw-add:active{transform:scale(.97)}
+.rw-add[disabled]{opacity:.55;pointer-events:none}
+.rw-set{
+  width:100%;margin-top:10px;min-height:46px;border-radius:var(--btn-radius);
+  border:1.5px dashed color-mix(in srgb,var(--accent) 55%,var(--line));
+  background:color-mix(in srgb,var(--surface) 72%,transparent);color:var(--ink);
+  font-family:var(--bn);font-size:14px;font-weight:800;padding:8px 12px;
+  display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;
+}
+.rw-set .rw-set-total{color:var(--accent)}
+.rw-set[disabled]{opacity:.55;pointer-events:none}
+.rw-set-thumbs{display:inline-flex;gap:4px}
+.rw-set-thumbs img{width:26px;height:26px;object-fit:cover;border-radius:7px;border:1px solid var(--line)}
+.rw-msg{min-height:19px;font-size:13px;font-weight:700;color:var(--accent);margin-top:8px}
+.rw-msg:empty{min-height:0;margin-top:0}
+.rw-add{white-space:nowrap}
+.rw-swipe{font-size:12px;color:var(--muted);font-weight:600}
+/* paper bag rising from the runway floor */
+.rw-bag-wrap{
+  position:absolute;z-index:47;left:min(63%,calc(100vw - 150px));bottom:52px;
+  transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:7px;
+}
+.rw-bag{
+  position:relative;width:118px;padding:0;background:none;
+  transform:translateY(18%);opacity:1;pointer-events:auto;
+  transition:transform .55s cubic-bezier(.2,.9,.3,1.15),opacity .35s ease;
+  filter:drop-shadow(0 20px 22px rgba(12,40,24,.28));
+}
+.rw-bag.peek{transform:translateY(16%);opacity:1;pointer-events:auto}
+.rw-bag.up{transform:translateY(0);opacity:1;pointer-events:auto}
+.rw-bag.bump{animation:rwBump .5s ease}
+@keyframes rwBump{0%{transform:translateY(0) scale(1)}35%{transform:translateY(4px) scale(1.07,.93)}70%{transform:translateY(-5px) scale(.98,1.04)}100%{transform:translateY(0) scale(1)}}
+.rw-bag svg{display:block;width:100%;height:auto}
+.rw-bag-count{
+  position:absolute;top:-9px;right:-6px;min-width:26px;height:26px;padding:0 7px;
+  border-radius:99px;background:var(--accent);color:var(--btn-text);
+  font-family:var(--bn);font-size:14px;font-weight:800;display:grid;place-items:center;
+  box-shadow:0 8px 18px rgba(12,40,24,.30);
+}
+.rw-bag-count[hidden]{display:none}
+.rw-bag-total{
+  font-family:var(--bn);font-size:13px;font-weight:800;color:var(--ink);
+  background:color-mix(in srgb,var(--surface) 90%,transparent);
+  border:1px solid var(--line);border-radius:99px;padding:5px 13px;
+  box-shadow:0 10px 22px rgba(12,40,24,.16);opacity:0;transform:translateY(6px);
+  transition:opacity .3s,transform .3s;pointer-events:none;white-space:nowrap;
+}
+.rw-bag-total.show{opacity:1;transform:none}
+.rw-fly{
+  position:fixed;z-index:95;pointer-events:none;border-radius:18px;overflow:hidden;
+  box-shadow:0 24px 44px rgba(12,40,24,.34);
+  transition:transform .82s cubic-bezier(.45,-.12,.3,1),opacity .82s ease;
+  will-change:transform,opacity;
+}
+.rw-fly img{width:100%;height:100%;object-fit:cover;display:block}
+html.glass-theme .rw-panel,html.glass-theme .rw-bag-total{
+  background:linear-gradient(150deg,rgba(255,255,255,.66),rgba(255,255,255,.40));
+  border:1px solid rgba(255,255,255,.85);
+  box-shadow:0 18px 40px rgba(12,60,32,.16),inset 0 1px 0 rgba(255,255,255,.95);
+}
+@media(max-width:1023px){
+  .rw-panel{top:auto;bottom:calc(58px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    left:12px;right:12px;width:auto;padding:13px 15px 12px}
+  .rw-name{font-size:16.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .rw-price{font-size:20px}
+  .rw-label{margin:9px 0 5px}
+  .rw-bag-wrap{left:auto;right:14px;transform:none;bottom:calc(292px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .rw-bag{width:86px}
+  .hero.has-runway .scroll-cue{bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+}
+@media(max-width:760px){
+  .rw-kicker,.rw-bn,.rw-label,.rw-swipe{display:none}
+  .rw-panel{padding:12px 14px 11px}
+  .rw-price-row{margin-top:3px}
+  .rw-variants{margin-top:8px}
+  .rw-buy-row{margin-top:9px}
+  .rw-set{margin-top:8px;width:calc(100% - 66px)}
+  .rw-bag{width:76px}
+  .rw-bag-wrap{bottom:calc(344px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .rw-msg{padding-right:66px}
+  .rw-variant{padding:7px 11px;font-size:13px;min-height:38px}
+  .rw-add{font-size:14.5px;min-height:46px}
+  .rw-set{font-size:13px;min-height:44px}
+}
+@media(prefers-reduced-motion:reduce){
+  .rw-bag,.rw-fly,.rw-bag-total{transition:none}
+  .rw-bag.bump{animation:none}
+}
 </style>
 </head>
 <body>
@@ -3005,7 +3159,7 @@ html.glass-theme .hot-count{color:#991b1b}
 
   <div class="ad-slot" id="adSlot-header" data-ad-slot="header" hidden></div>
 
-<div class="hero" id="hero">
+<div class="hero has-runway" id="hero">
   <div class="headline">
     <h1><span id="headLine1">আমাদের বাজার</span><span class="l2" id="headLine2">Premium Gadgets</span></h1>
   </div>
@@ -3019,6 +3173,44 @@ html.glass-theme .hot-count{color:#991b1b}
         <div class="slide-label"><span class="sl-badge sl-off">🔥 অফার চলছে · 8% ছাড়</span><span class="sl-name">FONENG BL103 Wireless Earbuds</span><span class="sl-meta">★ 4.5 · ওয়্যারলেস ইয়ারবাডস</span><span class="sl-row"><span class="sl-price">৳1,100</span><s class="sl-old">৳1,200</s></span></div>
       </div>
     </div>
+  </div>
+
+  <div class="rw-floor" aria-hidden="true"></div>
+
+  <div class="rw-bag-wrap">
+    <button type="button" class="rw-bag" id="rwBag" aria-label="শপিং ব্যাগ খুলুন — কার্টের প্রোডাক্ট দেখুন">
+      <svg viewBox="0 0 140 150" role="img" aria-hidden="true">
+        <path d="M48 44 V34 a22 22 0 0 1 44 0 V44" fill="none" stroke="#8a6a45" stroke-width="6" stroke-linecap="round"/>
+        <path d="M22 42 L118 42 L128 140 Q128 148 120 148 L20 148 Q12 148 12 140 Z" fill="#e9dcc4"/>
+        <path d="M22 42 L118 42 L121 66 L19 66 Z" fill="#dcc9a4"/>
+        <path d="M22 42 L34 148 L20 148 Q12 148 12 140 Z" fill="#d9c6a2" opacity=".65"/>
+        <path d="M118 42 L106 148 L120 148 Q128 148 128 140 Z" fill="#cdb489" opacity=".55"/>
+        <text x="70" y="104" text-anchor="middle" font-size="17" font-weight="800" fill="#14532d" font-family="inherit">আমাদের</text>
+        <text x="70" y="126" text-anchor="middle" font-size="17" font-weight="800" fill="#15803d" font-family="inherit">বাজার</text>
+      </svg>
+      <span class="rw-bag-count" id="rwBagCount" hidden>0</span>
+    </button>
+    <span class="rw-bag-total" id="rwBagTotal" aria-live="polite"></span>
+  </div>
+
+  <div class="rw-panel" id="rwPanel" aria-label="রানওয়ে প্রোডাক্ট কিনুন">
+    <p class="rw-kicker">Runway Pick · আজকের শো</p>
+    <p class="rw-name" id="rwName">FONENG BL103 Wireless Earbuds</p>
+    <p class="rw-bn" id="rwBn">ওয়্যারলেস ইয়ারবাডস</p>
+    <p class="rw-price-row"><span class="rw-price" id="rwPrice">৳1,100</span><s class="rw-old" id="rwOld">৳1,200</s><span class="rw-off" id="rwOff" hidden></span></p>
+    <p class="rw-label">প্যাক বেছে নিন · Choose pack</p>
+    <div class="rw-variants" id="rwVariants" role="group" aria-label="প্যাক সাইজ"></div>
+    <div class="rw-buy-row">
+      <span class="rw-qty">
+        <button type="button" id="rwQtyMinus" aria-label="পরিমাণ কমান">−</button>
+        <output id="rwQtyVal" aria-label="পরিমাণ">1</output>
+        <button type="button" id="rwQtyPlus" aria-label="পরিমাণ বাড়ান">+</button>
+      </span>
+      <button type="button" class="rw-add" id="rwAdd">ব্যাগে যোগ করুন · Add</button>
+    </div>
+    <button type="button" class="rw-set" id="rwSet"></button>
+    <p class="rw-msg" id="rwMsg" aria-live="polite"></p>
+    <p class="rw-swipe">← → অ্যারো বা সোয়াইপে পরের প্রোডাক্ট · ক্যাশ অন ডেলিভারি সারা দেশে</p>
   </div>
 
   <div class="grid-view" id="gridView" hidden><div class="grid-inner" id="gridInner"></div></div>
@@ -6465,7 +6657,209 @@ match /orders/{orderId} {
     lastCentered = null;
     renderGrid();
     renderHome();
+    runwayRefresh();
   }
+
+  /* ---------- runway shopping bag (home first section) ----------
+     Panel mirrors the centre showcase product (SHOW.idx). Add flies a
+     clone of the product into a paper bag that rises from the runway
+     floor; the item lands in the real cart via addToCart(), and the
+     bag opens the existing cart drawer, so bag and cart stay in sync. */
+  var RW = {idx:-1, pack:1, qty:1, busy:false, sig:'', bagTimer:null};
+  var RW_PACKS = [
+    {n:1, label:'১টি · Single'},
+    {n:2, label:'২টি · জোড়া'},
+    {n:3, label:'৩টি · ফ্যামিলি'}
+  ];
+  function rwEl(id){ return document.getElementById(id); }
+  function rwProduct(){ return showProduct(SHOW.idx); }
+  function rwSetProducts(){
+    /* complete set: centre piece + the next two on the runway */
+    return [showProduct(SHOW.idx), showProduct(SHOW.idx + 1), showProduct(SHOW.idx + 2)];
+  }
+  function rwHold(ms){ holdUntil = Math.max(holdUntil, performance.now() + ms); }
+  function runwayRefresh(){
+    var panel = rwEl('rwPanel');
+    if (!panel || !PRODUCTS.length) return;
+    var p = rwProduct();
+    var sig = p.name + '|' + p.price + '|' + PRODUCTS.length;
+    if (sig === RW.sig && RW.idx === ((SHOW.idx % PRODUCTS.length) + PRODUCTS.length) % PRODUCTS.length) return;
+    RW.sig = sig;
+    RW.idx = ((SHOW.idx % PRODUCTS.length) + PRODUCTS.length) % PRODUCTS.length;
+    RW.pack = 1; RW.qty = 1;
+    rwEl('rwName').textContent = p.name;
+    rwEl('rwBn').textContent = p.bn || p.category || '';
+    rwEl('rwPrice').textContent = p.price;
+    var old = rwEl('rwOld');
+    old.textContent = p.old || '';
+    old.style.display = p.old ? '' : 'none';
+    var off = rwEl('rwOff');
+    var pn = priceNumber(p), on = p.old ? priceNumber({price:p.old}) : 0;
+    if (on > pn && pn > 0){
+      off.textContent = Math.round((on - pn) / on * 100) + '% ছাড়';
+      off.hidden = false;
+    } else off.hidden = true;
+    var vWrap = rwEl('rwVariants');
+    vWrap.innerHTML = '';
+    RW_PACKS.forEach(function(pk){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'rw-variant' + (pk.n === RW.pack ? ' on' : '');
+      b.textContent = pk.label;
+      b.setAttribute('aria-pressed', pk.n === RW.pack ? 'true' : 'false');
+      b.addEventListener('click', function(){
+        RW.pack = pk.n; rwHold(9000); runwayPaint();
+      });
+      vWrap.appendChild(b);
+    });
+    runwayPaint();
+  }
+  function runwayPaint(){
+    var p = rwProduct();
+    if (!p) return;
+    Array.prototype.forEach.call(rwEl('rwVariants').children, function(b, i){
+      var on = RW_PACKS[i] && RW_PACKS[i].n === RW.pack;
+      b.classList.toggle('on', !!on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    rwEl('rwQtyVal').textContent = RW.qty;
+    var total = priceNumber(p) * RW.pack * RW.qty;
+    rwEl('rwAdd').textContent = 'ব্যাগে যোগ · Add — ' + money(total);
+    var set = rwSetProducts();
+    var setTotal = set.reduce(function(a, sp){ return a + priceNumber(sp); }, 0);
+    rwEl('rwSet').innerHTML =
+      '<span class="rw-set-thumbs">' + set.map(function(sp){
+        return sp.src ? '<img src="' + esc(sp.src) + '" alt="">' : '';
+      }).join('') + '</span>' +
+      '<span>Complete set · পুরো সেট (৩টি)</span>' +
+      '<span class="rw-set-total">' + money(setTotal) + '</span>';
+    rwBagPaint();
+  }
+  function rwBagPaint(){
+    var n = cartTotalQty();
+    var count = rwEl('rwBagCount');
+    count.textContent = n;
+    count.hidden = n === 0;
+    var total = rwEl('rwBagTotal');
+    if (n > 0){
+      total.textContent = 'ব্যাগে ' + n + 'টি · ' + money(itemsSubtotal(cartItems));
+      total.classList.add('show');
+      if (!rwEl('rwBag').classList.contains('up')) rwEl('rwBag').classList.add('peek');
+    } else {
+      total.classList.remove('show');
+      rwEl('rwBag').classList.remove('peek');
+    }
+  }
+  function rwBagRise(holdMs){
+    var bag = rwEl('rwBag');
+    bag.classList.remove('peek');
+    bag.classList.add('up');
+    if (RW.bagTimer) clearTimeout(RW.bagTimer);
+    RW.bagTimer = setTimeout(function(){
+      bag.classList.remove('up');
+      rwBagPaint();
+    }, holdMs || 2600);
+  }
+  function rwFly(p, delay, done){
+    var bag = rwEl('rwBag');
+    var main = stage.querySelector('.show-main .prod');
+    if (reduced || !p.src || !main){
+      setTimeout(done, delay || 0);
+      return;
+    }
+    setTimeout(function(){
+      var from = main.getBoundingClientRect();
+      var to = bag.getBoundingClientRect();
+      var fly = document.createElement('div');
+      fly.className = 'rw-fly';
+      fly.innerHTML = '<img src="' + esc(p.src) + '" alt="">';
+      var w = Math.min(from.width, 240);
+      fly.style.width = w + 'px';
+      fly.style.height = w + 'px';
+      fly.style.left = (from.left + from.width / 2 - w / 2) + 'px';
+      fly.style.top = (from.top + from.height / 2 - w / 2) + 'px';
+      document.body.appendChild(fly);
+      var dx = (to.left + to.width / 2) - (from.left + from.width / 2);
+      var dy = (to.top + to.height * 0.32) - (from.top + from.height / 2);
+      requestAnimationFrame(function(){
+        requestAnimationFrame(function(){
+          fly.style.transform = 'translate(' + dx + 'px,' + dy + 'px) scale(0.16) rotate(-9deg)';
+          fly.style.opacity = '0.25';
+        });
+      });
+      setTimeout(function(){ fly.remove(); done(); }, 840);
+    }, delay || 0);
+  }
+  function rwLand(msg){
+    var bag = rwEl('rwBag');
+    bag.classList.remove('bump'); void bag.offsetWidth; bag.classList.add('bump');
+    rwBagPaint();
+    rwEl('rwMsg').textContent = msg;
+    RW.busy = false;
+    rwEl('rwAdd').disabled = false;
+    rwEl('rwSet').disabled = false;
+  }
+  function rwAddCurrent(){
+    if (RW.busy) return;
+    var p = rwProduct();
+    if (!p) return;
+    RW.busy = true;
+    rwEl('rwAdd').disabled = true;
+    rwEl('rwSet').disabled = true;
+    rwHold(6000);
+    rwBagRise(3400);
+    var qty = RW.pack * RW.qty;
+    rwFly(p, 260, function(){
+      addToCart(p, qty);
+      rwLand('✓ ' + p.name + ' × ' + qty + ' ব্যাগে গেছে। ব্যাগে ক্লিক করলেই কার্ট খুলবে।');
+    });
+  }
+  function rwAddSet(){
+    if (RW.busy) return;
+    var set = rwSetProducts();
+    RW.busy = true;
+    rwEl('rwAdd').disabled = true;
+    rwEl('rwSet').disabled = true;
+    rwHold(7000);
+    rwBagRise(4200);
+    var landed = 0;
+    set.forEach(function(sp, i){
+      rwFly(sp, 260 + i * 300, function(){
+        addToCart(sp, 1);
+        landed++;
+        if (landed === set.length){
+          rwLand('✓ পুরো সেট (৩টি) ব্যাগে গেছে — ' +
+            money(itemsSubtotal(cartItems)) + '। ব্যাগে ক্লিক করলেই কার্ট খুলবে।');
+        } else {
+          rwBagPaint();
+        }
+      });
+    });
+  }
+  (function initRunway(){
+    var panel = rwEl('rwPanel');
+    if (!panel) return;
+    panel.addEventListener('pointerenter', function(){ rwHold(9000); });
+    panel.addEventListener('pointerdown', function(e){ e.stopPropagation(); rwHold(9000); });
+    rwEl('rwQtyMinus').addEventListener('click', function(){
+      RW.qty = Math.max(1, RW.qty - 1); rwHold(9000); runwayPaint();
+    });
+    rwEl('rwQtyPlus').addEventListener('click', function(){
+      RW.qty = Math.min(99, RW.qty + 1); rwHold(9000); runwayPaint();
+    });
+    rwEl('rwAdd').addEventListener('click', rwAddCurrent);
+    rwEl('rwSet').addEventListener('click', rwAddSet);
+    rwEl('rwBag').addEventListener('click', function(){
+      renderCart();
+      setOverlay('cartOverlay', true);
+    });
+    /* keep panel + bag synced with the rotating showcase and the cart */
+    setInterval(function(){
+      runwayRefresh();
+      if (!RW.busy) rwBagPaint();
+    }, 350);
+    runwayRefresh();
+  })();
   function field(labelText, cls, input){
     var wrap = document.createElement('div');
     wrap.className = cls;
